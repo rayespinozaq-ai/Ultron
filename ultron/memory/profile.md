@@ -3,8 +3,8 @@
 Fill this in. Every agent reads it before working. Keep it short and factual.
 
 ## Businesses
-- **Name / what it does / where:**
-- **Main revenue lines:**
+- **Name / what it does / where:** T-REX Crush (trexcrush.com) · mobile dumpster compaction: a truck-mounted hydraulic drum crushes waste inside the customer's existing open-top roll-off dumpster, on site, in minutes, so they need fewer hauls · Dallas–Fort Worth
+- **Main revenue lines:** Per-crush service, $125 flat (first crush free as a demo) — from website, to confirm
 - **Customers (who buys, why):**
 - **Ideal customer (for Sales):**
 - **Offer and prices:**
