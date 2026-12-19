@@ -15,10 +15,11 @@ Fill this in. Every agent reads it before working. Keep it short and factual.
 3. More crushes per month (target: not set yet)
 
 ## Tools and accounts in use
-- Accounting:
-- Routing / field ops:
-- Email / calendar:
-- Social accounts:
+- Accounting: QuickBooks Online
+- Routing / field ops: OptimoRoute (no connector yet)
+- Email / calendar: Outlook (Microsoft 365)
+- Social accounts: Meta Business (Facebook, Instagram); posts scheduled through Postiz
+- Other: more tools in use, not yet listed
 - Market data / brokerage (research only):
 
 ## Trading (paper desk)
