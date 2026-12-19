@@ -20,9 +20,10 @@ Fill this in. Every agent reads it before working. Keep it short and factual.
 - Email / calendar: Outlook (Microsoft 365)
 - Social accounts: Meta Business (Facebook, Instagram); posts scheduled through Postiz
 - Other: more tools in use, not yet listed
-- Market data / brokerage (research only):
+- Market data / brokerage (research only): not set up yet
 
 ## Trading (paper desk)
+- Status: off for now; to be set up later. Trader agent: do no trading work unless asked.
 - Paper account size:
 - Watchlist:
 - Styles allowed (swing, position, long-term):
