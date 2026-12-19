@@ -4,10 +4,10 @@ Fill this in. Every agent reads it before working. Keep it short and factual.
 
 ## Businesses
 - **Name / what it does / where:** T-REX Crush (trexcrush.com) · mobile dumpster compaction: a truck-mounted hydraulic drum crushes waste inside the customer's existing open-top roll-off dumpster, on site, in minutes, so they need fewer hauls · Dallas–Fort Worth
-- **Main revenue lines:** Per-crush service, $125 flat (first crush free as a demo) — from website, to confirm
+- **Main revenue lines:** Per-crush service. Published price $125 per crush; volume pricing negotiated case by case. First crush free as a demo.
 - **Customers (who buys, why):**
 - **Ideal customer (for Sales):**
-- **Offer and prices:**
+- **Offer and prices:** Published $125 per crush; never quote a volume discount without the owner's approval. Guarantee: at least 20% off hauling costs. First crush free, no commitment, customer keeps their current hauler.
 
 ## Goals (next 90 days)
 1.
