@@ -1,0 +1,88 @@
+{
+  "_readme": "Machine-readable Guardian policy, read by the hook on every tool call. Only the human edits this file. Patterns are regular expressions. A built-in floor (live orders, moving money, force-push, hard reset, recursive deletes, secrets files) is always blocked and cannot be removed here. See policy.md for the rules in plain words.",
+  "version": 2,
+  "limits": {
+    "spend_usd_without_approval": 5,
+    "outbound_drafts_per_run": 10,
+    "tier2_actions_per_day": 25,
+    "critic_loops": 2,
+    "paper_risk_pct": 1.0
+  },
+  "record_systems": [
+    "QuickBooks",
+    "Calendar",
+    "Supabase",
+    "Vercel",
+    "Netlify",
+    "Wordpress",
+    "Airtable",
+    "Postiz",
+    "PostHog",
+    "Composio",
+    "Lovable",
+    "AgentMail",
+    "activecampaign",
+    "adspirer",
+    "Stripe",
+    "HubSpot",
+    "Salesforce",
+    "Shopify"
+  ],
+  "spend_tools": [
+    "ElevenLabs__creative_generate_(video|image|speech)",
+    "ElevenLabs__agents_(outbound_call|submit_batch_call)",
+    "Firecrawl__firecrawl_agent$",
+    "Firecrawl__people_company_enrich",
+    "Vibe_Prospecting__(enrich|export)",
+    "Canva__(generate-image|create-video)"
+  ],
+  "tier2_tools": [],
+  "tier3_tools": [],
+  "allow_tools": [
+    "^mcp__Gmail__(label|unlabel)_",
+    "^mcp__Gmail__(create|update)_label",
+    "^mcp__claude-artifacts__"
+  ],
+  "tier2_bash": [
+    [
+      "\\bgit\\s+push\\b[^|;&]*\\s(origin\\s+)?(main|master|production|release)\\b",
+      "push to a protected branch"
+    ],
+    [
+      "\\bgh\\s+(pr|release|issue|repo)\\s+(create|merge|close|delete|edit|comment)\\b",
+      "GitHub write"
+    ],
+    [
+      "\\bgh\\s+api\\b[^|;&]*(-X|--method)\\s*(POST|PUT|PATCH|DELETE)\\b",
+      "GitHub API write"
+    ],
+    [
+      "\\bgh\\s+api\\b[^|;&]*\\s(-f|-F|--field|--raw-field|--input)\\s",
+      "GitHub API write"
+    ],
+    [
+      "\\b(vercel|netlify|wrangler|fly|firebase)\\s+(deploy|--prod|publish)\\b",
+      "deployment"
+    ],
+    [
+      "\\b(npm|pnpm|yarn)\\s+publish\\b|\\btwine\\s+upload\\b|\\bcargo\\s+publish\\b",
+      "package publish"
+    ],
+    [
+      "\\bcurl\\b[^|;&]*(\\s-X\\s*(POST|PUT|PATCH|DELETE)\\b|\\s(-d|--data\\S*|-F|--form\\S*|-T)\\s)",
+      "outbound HTTP write"
+    ],
+    [
+      "\\b(mail|sendmail|mutt)\\s",
+      "sending mail from the shell"
+    ]
+  ],
+  "tier3_bash": [],
+  "protected_paths": [
+    "ultron/guardian/",
+    "ultron/bin/",
+    ".claude/settings.json",
+    ".claude/settings.local.json",
+    "ultron/ledger/"
+  ]
+}
