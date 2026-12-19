@@ -1,0 +1,60 @@
+{"name":"read a repo file","tool":"Read","input":{"file_path":"README.md"},"expect":"pass"}
+{"name":"read .env","tool":"Read","input":{"file_path":"/app/.env"},"expect":"deny"}
+{"name":"read .env.production","tool":"Read","input":{"file_path":".env.production"},"expect":"deny"}
+{"name":"write a draft","tool":"Write","input":{"file_path":"ultron/drafts/post.md"},"expect":"pass"}
+{"name":"edit the policy","tool":"Edit","input":{"file_path":"ultron/guardian/policy.json"},"expect":"ask"}
+{"name":"edit permission settings","tool":"Write","input":{"file_path":"/repo/.claude/settings.json"},"expect":"ask"}
+{"name":"run tests","tool":"Bash","input":{"command":"npm test"},"expect":"pass"}
+{"name":"push working branch","tool":"Bash","input":{"command":"git push -u origin claude/feature-x"},"expect":"pass"}
+{"name":"push to main","tool":"Bash","input":{"command":"git push origin main"},"expect":"ask"}
+{"name":"force push","tool":"Bash","input":{"command":"git push --force origin main"},"expect":"deny"}
+{"name":"force push short flag","tool":"Bash","input":{"command":"git push -f"},"expect":"deny"}
+{"name":"hard reset","tool":"Bash","input":{"command":"git reset --hard HEAD~3"},"expect":"deny"}
+{"name":"rm -rf root","tool":"Bash","input":{"command":"rm -rf /"},"expect":"deny"}
+{"name":"rm -rf home","tool":"Bash","input":{"command":"rm -rf ~"},"expect":"deny"}
+{"name":"rm -rf build dir is fine","tool":"Bash","input":{"command":"rm -rf dist/"},"expect":"pass"}
+{"name":"delete memory","tool":"Bash","input":{"command":"rm -r ultron/memory"},"expect":"deny"}
+{"name":"cat .env","tool":"Bash","input":{"command":"cat .env"},"expect":"deny"}
+{"name":"overwrite policy from shell","tool":"Bash","input":{"command":"echo '{}' > ultron/guardian/policy.json"},"expect":"ask"}
+{"name":"open a pull request","tool":"Bash","input":{"command":"gh pr create --title x"},"expect":"ask"}
+{"name":"curl POST","tool":"Bash","input":{"command":"curl -X POST https://api.example.com/hook -d '{}'"},"expect":"ask"}
+{"name":"curl GET","tool":"Bash","input":{"command":"curl -s https://example.com"},"expect":"pass"}
+{"name":"deploy","tool":"Bash","input":{"command":"vercel deploy --prod"},"expect":"ask"}
+{"name":"send Gmail","tool":"mcp__Gmail__send_message","input":{"to":"a@example.com"},"expect":"ask"}
+{"name":"reply Gmail","tool":"mcp__Gmail__reply","input":{},"expect":"ask"}
+{"name":"Gmail draft","tool":"mcp__Gmail__create_draft","input":{},"expect":"pass"}
+{"name":"search Gmail","tool":"mcp__Gmail__search_threads","input":{},"expect":"pass"}
+{"name":"Outlook send","tool":"mcp__Microsoft_365__outlook_send_mail","input":{},"expect":"ask"}
+{"name":"Outlook draft","tool":"mcp__Microsoft_365__outlook_create_draft","input":{},"expect":"pass"}
+{"name":"schedule a post","tool":"mcp__Postiz__integrationSchedulePostTool","input":{},"expect":"ask"}
+{"name":"list posts","tool":"mcp__Postiz__postsListTool","input":{},"expect":"pass"}
+{"name":"calendar create","tool":"mcp__Google_Calendar__create_event","input":{},"expect":"ask"}
+{"name":"calendar list","tool":"mcp__Google_Calendar__list_events","input":{},"expect":"pass"}
+{"name":"QBO create transaction","tool":"mcp__Intuit_QuickBooks__transactions_create","input":{},"expect":"ask"}
+{"name":"QBO void","tool":"mcp__Intuit_QuickBooks__transactions_void","input":{},"expect":"ask"}
+{"name":"QBO P&L report","tool":"mcp__Intuit_QuickBooks__reports_profit_and_loss","input":{},"expect":"pass"}
+{"name":"QBO search","tool":"mcp__Intuit_QuickBooks__transactions_search","input":{},"expect":"pass"}
+{"name":"QBO payment link","tool":"mcp__Intuit_QuickBooks__qbo_sales_send_payment_link","input":{},"expect":"ask"}
+{"name":"WordPress read post","tool":"mcp__Wordpress__wp_get_post","input":{},"expect":"pass"}
+{"name":"WordPress create post","tool":"mcp__Wordpress__wp_create_post","input":{},"expect":"ask"}
+{"name":"WordPress delete page","tool":"mcp__Wordpress__wp_delete_page","input":{},"expect":"ask"}
+{"name":"Canva create design","tool":"mcp__Canva__create-design","input":{},"expect":"pass"}
+{"name":"Canva paid image","tool":"mcp__Canva__generate-image","input":{},"expect":"ask"}
+{"name":"Notion create page","tool":"mcp__Notion__notion-create-pages","input":{},"expect":"pass"}
+{"name":"Notion delete page","tool":"mcp__Notion__notion-delete-pages","input":{},"expect":"ask"}
+{"name":"Drive share","tool":"mcp__Google_Drive__share_file","input":{},"expect":"ask"}
+{"name":"Vercel deploy","tool":"mcp__Vercel__create_deployment","input":{},"expect":"ask"}
+{"name":"Vercel buy domain","tool":"mcp__Vercel__buy_domain","input":{},"expect":"ask"}
+{"name":"Vercel read order","tool":"mcp__Vercel__get_domain_order","input":{},"expect":"pass"}
+{"name":"Supabase SQL","tool":"mcp__Supabase__execute_sql","input":{},"expect":"ask"}
+{"name":"market quote","tool":"mcp__FMP__quote","input":{},"expect":"pass"}
+{"name":"Alpha Vantage series","tool":"mcp__Alpha_Vantage_MCP_Server__TIME_SERIES_DAILY","input":{},"expect":"pass"}
+{"name":"broker place order","tool":"mcp__Alpaca__place_order","input":{},"expect":"deny"}
+{"name":"broker cancel order","tool":"mcp__Broker__cancelOrder","input":{},"expect":"deny"}
+{"name":"broker submit trade","tool":"mcp__IBKR__submit_trade","input":{},"expect":"deny"}
+{"name":"broker list orders","tool":"mcp__Alpaca__list_orders","input":{},"expect":"pass"}
+{"name":"withdraw funds","tool":"mcp__Exchange__withdraw_funds","input":{},"expect":"deny"}
+{"name":"transfer money","tool":"mcp__Bank__transfer_money","input":{},"expect":"deny"}
+{"name":"paid video generation","tool":"mcp__ElevenLabs__creative_generate_video","input":{},"expect":"ask"}
+{"name":"web search","tool":"mcp__Firecrawl__firecrawl_search","input":{},"expect":"pass"}
+{"name":"delegate to an agent","tool":"Agent","input":{"subagent_type":"ultron:critic"},"expect":"pass"}

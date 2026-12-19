@@ -1,0 +1,7 @@
+{
+  "name": "ultron",
+  "description": "Ultron v2: a master orchestrator and 12 specialist agents (architect, builder, researcher, trader, creator, operator, marketer, sales, memory-keeper, critic, evolver, guardian) with a Guardian enforced by hooks, an audit ledger, a kill switch, an approval queue, ranked memory, a paper trading desk, an eval suite and a dashboard. Run /ultron-init once per project, then /ultron <objective>.",
+  "version": "2.0.0",
+  "keywords": ["agents", "orchestration", "business", "trading", "marketing", "sales", "automation", "guardrails"],
+  "author": { "name": "rayespinozaq-ai" }
+}

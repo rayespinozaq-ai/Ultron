@@ -1,0 +1,11 @@
+{
+  "name": "ultron-marketplace",
+  "owner": { "name": "rayespinozaq-ai" },
+  "plugins": [
+    {
+      "name": "ultron",
+      "source": "./plugins/ultron",
+      "description": "Master orchestrator and 12 specialist agents with a hook-enforced Guardian, memory, approval queue, paper desk, evals and dashboard."
+    }
+  ]
+}
