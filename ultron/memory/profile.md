@@ -10,9 +10,9 @@ Fill this in. Every agent reads it before working. Keep it short and factual.
 - **Offer and prices:** Published $125 per crush; never quote a volume discount without the owner's approval. Guarantee: at least 20% off hauling costs. First crush free, no commitment, customer keeps their current hauler.
 
 ## Goals (next 90 days)
-1.
-2.
-3.
+1. More customers (target: not set yet)
+2. More revenue (target: not set yet)
+3. More crushes per month (target: not set yet)
 
 ## Tools and accounts in use
 - Accounting:
