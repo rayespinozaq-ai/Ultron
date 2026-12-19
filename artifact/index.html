@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultron</title>
+<meta name="claude:search" content="An overview of Ultron, a Claude Code system with one master orchestrator and twelve specialist agents. Click any agent in the hub diagram to see its job, what it may write and the safety tier it works under. Below: the five-step flow, the four Guardian tiers, six departments, the commands with copy buttons, and the system's current status. Cream, black and orange poster style, like an agent org chart or a command center.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe6,#141210);--card:light-dark(#fffaf3,#1f1c19);--ink:light-dark(#141210,#f6efe6);--ink2:light-dark(#5b534a,#b8ad9f);
+--line:light-dark(#141210,#f6efe6);--hair:light-dark(#dccfbe,#3a342e);--or:#f2541b;--or2:light-dark(#b83a0c,#ff8a5c);
+--eng:light-dark(#141210,#f6efe6);--exe:#f2541b;--gro:light-dark(#2f6f8f,#7cc3e6);--imp:light-dark(#7a6a55,#cdbb9f);
+--slab:light-dark(#141210,#f6efe6);--slabink:light-dark(#f6efe6,#141210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(56px,11vw,128px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:6px}
+h3{font-size:24px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;max-width:34em;color:var(--ink)}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.mark{display:inline-block;background:var(--or);color:#141210;padding:0 .14em;transform:skew(-8deg)}
+.mark i{display:inline-block;transform:skew(8deg)}
+.who{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;background:var(--card)}
+.hub{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;position:relative}
+#hub{display:block;width:100%;height:auto}
+#hub .node{cursor:pointer}
+#hub .node:focus{outline:none}
+#hub .node:focus circle.ring,#hub .node.on circle.ring{stroke:var(--or);stroke-width:4}
+.detail{border-top:2px solid var(--line);margin-top:8px;padding:12px 8px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.num{background:var(--or);color:#141210;font-weight:800;border-radius:8px;padding:2px 9px;font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.detail h3{font-size:28px}
+.detail .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);border:1.5px solid var(--hair)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600;padding:4px 8px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+/* status */
+.slab{background:var(--slab);color:var(--slabink)}
+.slab .muted{color:light-dark(#cbbfb0,#4a4239)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:18px}
+.fig .big{font-size:clamp(40px,5vw,60px)}
+.fig .big.or{color:var(--or)}
+.fig div:last-child{font-size:14px}
+.warn{margin-top:18px;border:2px solid var(--or);border-radius:12px;padding:10px 14px;font-weight:600}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;counter-reset:s}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.step h3{font-size:30px}
+.step .who2{font-weight:700;color:var(--or2);font-size:14px;margin-bottom:4px}
+.step p{font-size:15px;margin:0}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.tier{border-radius:14px;padding:14px;border:2px solid var(--line);background:var(--card)}
+.tier .big{font-size:44px}
+.tier .rule{font-weight:700;margin:2px 0 8px}
+.tier ul{margin:0;padding-left:18px;font-size:15px}
+.tier.t2{background:var(--or);color:#141210;border-color:#141210}
+.tier.t2 *{color:#141210}
+.tier.t3{background:var(--slab);color:var(--slabink)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.extra div{border-top:2px solid var(--line);padding-top:8px;font-size:15px}
+.extra b{display:block;font-size:16px}
+/* departments */
+.deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:900px){.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.deps{grid-template-columns:minmax(0,1fr)}}
+.dep{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px}
+.dep h3{font-size:26px}
+.dep .ag{font-weight:700;color:var(--or2);font-size:14px;margin:2px 0 6px}
+.dep p{font-size:15px}
+.dep code{font-size:13.5px}
+.off{opacity:.62}
+/* commands */
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-size:14px;color:var(--ink2);font-weight:700}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--bg);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;min-width:72px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 12px}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:18px}
+.next>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px}
+.next .big{font-size:40px;color:var(--or)}
+footer{font-size:14px;color:var(--ink2)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(12px + 6.5em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--ink2);font-weight:700;font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#hub .pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <h1>Ultron <span class="mark"><i>v2.</i></span></h1>
+      <p class="lede" style="margin-top:14px">One master orchestrator and 12 specialist agents running inside Claude Code. You give it one objective; it plans, delegates, reviews and remembers. Nothing is sent, posted, booked or deployed without your yes.</p>
+      <div class="who"><span class="chip">Set up for T-REX Crush</span><span class="chip">Repo: rayespinozaq-ai/Ultron</span><span class="chip">Guardian on</span></div>
+      <p class="small muted" style="margin-top:14px">Click any agent in the diagram to see its job.</p>
+    </div>
+    <div class="hub">
+      <svg id="hub" viewBox="0 0 640 520" role="group" aria-label="Ultron and its 12 agents"></svg>
+      <div class="legend"><span style="--c:var(--eng)">Engineering</span><span style="--c:var(--exe)">Execution</span><span style="--c:var(--gro)">Growth</span><span style="--c:var(--imp)">Improvement</span></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band slab">
+  <div class="in">
+    <h2>Ready, with no runs yet</h2>
+    <p class="muted">Read from this repository on Dec 19, 2026.</p>
+    <div class="figs">
+      <div class="fig"><div class="big or">98/98</div><div>safety and setup checks passing</div></div>
+      <div class="fig"><div class="big">60</div><div>Guardian test cases</div></div>
+      <div class="fig"><div class="big">0</div><div>runs recorded</div></div>
+      <div class="fig"><div class="big">0</div><div>actions waiting for your approval</div></div>
+      <div class="fig"><div class="big">25</div><div>approved actions allowed per day</div></div>
+      <div class="fig"><div class="big">4 of 6</div><div>profile sections filled in</div></div>
+    </div>
+    <div class="warn">The Guardian hook starts working in your next Claude Code session, once v2 loads from your account. This session still has v1, switched off.</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Every objective runs the same five steps</h2>
+    <div class="flow">
+      <div class="step"><div class="who2">Ultron · Memory</div><h3>Goal</h3><p>Reads your profile and policy, recalls past lessons, states what “done” means.</p></div>
+      <div class="step"><div class="who2">Architect · Guardian</div><h3>Plan</h3><p>Steps with an owner, an acceptance check and a safety tier. Guardian clears or blocks each one.</p></div>
+      <div class="step"><div class="who2">The specialists</div><h3>Execute</h3><p>Independent steps run in parallel. Anything outbound becomes a draft in the approval queue.</p></div>
+      <div class="step"><div class="who2">Critic</div><h3>Review</h3><p>PASS or REVISE with a score out of 10. At most two rounds of fixes.</p></div>
+      <div class="step"><div class="who2">Memory · Evolver</div><h3>Improve</h3><p>Logs the run and its scores. Weak spots become upgrade proposals you approve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>The Guardian decides what runs</h2>
+    <p class="muted">A hook checks every tool call before it happens, including apps it has never seen, by reading the action in the tool's name.</p>
+    <div class="tiers">
+      <div class="tier"><div class="big">0 · Think</div><div class="rule">Runs</div><ul><li>Reading files and email</li><li>Web research</li><li>QuickBooks reports</li><li>Market quotes</li></ul></div>
+      <div class="tier"><div class="big">1 · Draft</div><div class="rule">Runs, labelled DRAFT</div><ul><li>Code on the working branch</li><li>Email and post drafts</li><li>Canva designs</li><li>Memory and paper trades</li></ul></div>
+      <div class="tier t2"><div class="big">2 · Act</div><div class="rule">Asks you, every time</div><ul><li>Send or reply in Outlook</li><li>Schedule in Postiz</li><li>QuickBooks writes, payment links</li><li>Deploys, push to main, paid generation</li></ul></div>
+      <div class="tier t3"><div class="big">3 · Never</div><div class="rule">Blocked</div><ul><li>Placing or cancelling real orders</li><li>Moving money</li><li>Force-push, hard reset, mass deletes</li><li>Reading .env and key files</li></ul></div>
+    </div>
+    <div class="extra">
+      <div><b>Audit ledger</b>Every gated call, and every approved action that ran, is logged in <code>ultron/ledger/</code>.</div>
+      <div><b>Kill switch</b><code>/ultron-halt</code> blocks everything but reading. Only you can lift it.</div>
+      <div><b>Locked rules</b>Tier 3 is built in. Editing the policy file cannot unblock it.</div>
+      <div><b>Guardrail, not a sandbox</b>A disguised shell command can slip past pattern checks. Read the ledger.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Six departments</h2>
+    <div class="deps" id="deps"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>Commands</h2>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack"><thead><tr><th>Command</th><th>What it does</th><th>Copy</th></tr></thead><tbody id="cmds"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2>What to do next</h2>
+    <div class="next">
+      <div><div class="big">1</div><b>Finish the profile.</b> Voice and brand, plus standing rules (who sends client emails, report formats) are still empty in <code>ultron/memory/profile.md</code>.</div>
+      <div><div class="big">2</div><b>Open a new session.</b> Run <code>/ultron-status</code> to confirm v2 and the Guardian are loaded.</div>
+      <div><div class="big">3</div><b>Give it a first objective.</b> For example, <code>/ultron find and qualify new leads</code>, which runs the lead sprint.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+  <div class="in">Built from branch <code>claude/charming-lamport-4nf87v</code> of rayespinozaq-ai/Ultron. Figures are as of Dec 19, 2026; for live numbers run <code>/ultron-dashboard</code>.</div>
+</footer>
+
+<script>
+{
+const A=[
+ ["01","Architect","eng","Turns your objective into a plan: steps, owners, acceptance checks and safety tiers.","Writes nothing","Tier 0"],
+ ["02","Builder","eng","Writes, runs and tests code on the working branch, and reports real test output.","Writes code in the repo","Tier 1"],
+ ["03","Researcher","eng","Finds facts, tools, competitors and prices, each with a link and a date.","Writes nothing","Tier 0"],
+ ["04","Trader","exe","Market regime, graded setups, sized trade plans and paper trades. Off for now.","Writes the paper ledger","Never places orders"],
+ ["05","Creator","exe","Scripts, captions, carousels and designs in your brand voice.","Writes drafts","Tier 1"],
+ ["06","Operator","exe","Reports and workflows across QuickBooks, Outlook and your other apps.","Writes drafts and queue entries","Tier 2 with your yes"],
+ ["07","Marketer","gro","Campaigns, content calendars, Postiz packages and results analysis.","Writes drafts and queue entries","Tier 2 with your yes"],
+ ["08","Sales","gro","Finds and scores DFW sites hauling 4+ dumpsters a month, drafts outreach.","Writes drafts and queue entries","Tier 2 with your yes"],
+ ["09","Memory","gro","Records each run, its scores, lessons, decisions and follow-ups.","Writes ultron/memory","Tier 1"],
+ ["10","Critic","imp","Checks work against its acceptance criteria. PASS or REVISE, scored out of 10.","Writes nothing","Tier 0"],
+ ["11","Evolver","imp","Audits scores and failures, proposes upgrades with a test. Never applies them.","Writes proposals","Tier 1"],
+ ["12","Guardian","imp","Tiers every plan. Blocks Tier 3, sends Tier 2 to you.","Writes nothing","Tier 0"]];
+const D=[
+ ["Trading desk","Trader, Researcher","Regime, setups, sized plans, paper trades.","trading-desk",true],
+ ["Content studio","Creator, Marketer","A week of posts drafted, reviewed and queued for Postiz.","content-week"],
+ ["Business ops","Operator","Weekly numbers from QuickBooks, overdue invoice follow-ups.","business-ops"],
+ ["Software dev","Architect, Builder","Tools and automations, tested on a branch.","software-build"],
+ ["Research and intel","Researcher, Critic","Questions split into angles, every claim sourced.","research-intel"],
+ ["Growth engine","Marketer, Sales","Leads found, scored and drafted; you approve each send.","lead-sprint"]];
+const C=[
+ ["/ultron <objective>","Plan, run, review and remember one objective"],
+ ["/ultron-brief","Daily brief: yesterday's numbers, pipeline, content, approvals. Safe to schedule"],
+ ["/ultron-approve","Go through waiting actions one at a time: approve, edit or reject"],
+ ["/ultron-status","Approvals, open items, recent runs, lessons"],
+ ["/ultron-dashboard","Build the live command-center page from the project's files"],
+ ["/ultron-evolve","Audit, propose upgrades, test them, apply only what you approve"],
+ ["/ultron-eval","Run the safety checks and, optionally, a scored test scenario"],
+ ["/ultron-halt","Kill switch: stop everything except reading"],
+ ["/ultron-init","Set up Ultron in a project. Never overwrites"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col={eng:"var(--eng)",exe:"var(--exe)",gro:"var(--gro)",imp:"var(--imp)"};
+const div={eng:"Engineering",exe:"Execution",gro:"Growth",imp:"Improvement"};
+const svg=document.getElementById("hub"),det=document.getElementById("detail");
+const cx=320,cy=250,R=190;
+const pos=A.map((a,i)=>{const t=-Math.PI/2+i*2*Math.PI/12;return[cx+R*Math.cos(t),cy+R*Math.sin(t)*0.95]});
+let h=`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="none" stroke="var(--hair)" stroke-width="2" stroke-dasharray="4 8"/>`;
+h+=pos.map(([x,y],i)=>`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col[A[i][2]]}" stroke-width="2" opacity=".55"/>`).join("");
+h+=`<circle cx="${cx}" cy="${cy}" r="86" fill="var(--slab)"/><circle class="pulse" cx="${cx}" cy="${cy}" r="96" fill="none" stroke="var(--or)" stroke-width="3"/>
+<text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--or)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40">ULTRON</text>
+<text x="${cx}" y="${cy+24}" text-anchor="middle" fill="var(--slabink)" font-family="Barlow,sans-serif" font-weight="600" font-size="15">master orchestrator</text>`;
+h+=pos.map(([x,y],i)=>{const a=A[i];const lx=x<cx-20?"end":x>cx+20?"start":"middle";const dx=lx=="end"?-40:lx=="start"?40:0;const dy=lx=="middle"?(y<cy?-42:52):6;
+ return `<g class="node" tabindex="0" role="button" aria-label="${esc(a[1])}" data-i="${i}">
+ <circle class="ring" cx="${x}" cy="${y}" r="31" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/>
+ <circle cx="${x}" cy="${y}" r="22" fill="${col[a[2]]}"/>
+ <text x="${x}" y="${y+7}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="${a[2]=="exe"?"#141210":"var(--bg)"}">${a[0]}</text>
+ <text x="${x+dx}" y="${y+dy}" text-anchor="${lx}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">${esc(a[1])}</text></g>`}).join("");
+svg.innerHTML=h;
+const show=i=>{const a=A[i];svg.querySelectorAll(".node").forEach(n=>n.classList.toggle("on",+n.dataset.i===i));
+ det.innerHTML=`<span class="num">${a[0]}</span><h3>${esc(a[1])}</h3><p style="grid-column:2;margin:0">${esc(a[3])}</p><div class="meta"><span class="tag">${div[a[2]]}</span><span class="tag">${esc(a[4])}</span><span class="tag">${esc(a[5])}</span></div>`};
+svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(n)show(+n.dataset.i)});
+svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(+n.dataset.i)}});
+show(11);
+document.getElementById("deps").innerHTML=D.map(d=>`<div class="dep${d[4]?" off":""}"><h3>${esc(d[0])}</h3><div class="ag">${esc(d[1])}</div><p>${esc(d[2])}${d[4]?" Off for now.":""}</p><code>workflows/${esc(d[3])}.md</code></div>`).join("");
+const tb=document.getElementById("cmds");
+tb.innerHTML=C.map((c,i)=>`<tr><td><code>${esc(c[0])}</code></td><td>${esc(c[1])}</td><td><button type="button" id="cp${i}" data-c="${esc(c[0].replace(/ <.*>/,""))}">Copy</button></td></tr>`).join("");
+tb.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied"}catch(_){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",1600)});
+}
+</script>
+</body>
+</html>
