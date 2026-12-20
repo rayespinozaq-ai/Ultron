@@ -49,7 +49,7 @@ button,#hub .node{touch-action:manipulation;-webkit-tap-highlight-color:transpar
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:10;background:var(--or);color:#141210;font-weight:700;padding:10px 14px;border-radius:10px}
 .skip:focus-visible{top:12px;outline:3px solid var(--line);outline-offset:2px}
-main:focus{outline:none}
+main:focus,#commands:focus{outline:none}
 .detail{border-top:2px solid var(--line);margin-top:8px;padding:12px 8px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
 .num{background:var(--or);color:#141210;font-weight:800;border-radius:8px;padding:2px 9px;font-family:"Barlow Condensed",sans-serif;font-size:22px}
 .detail h2{font-size:28px;margin:0}
@@ -60,11 +60,11 @@ main:focus{outline:none}
 /* status */
 .slab{background:var(--slab);color:var(--slabink)}
 .slab .muted{color:light-dark(#cbbfb0,#4a4239)}
+.slab code{background:light-dark(#2b2723,#e6dccf);color:var(--slabink)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:18px}
 .fig .big{font-size:clamp(40px,5vw,60px)}
 .fig .big.or{color:var(--or)}
 .fig div:last-child{font-size:14px}
-.warn{margin-top:18px;border:2px solid var(--or);border-radius:12px;padding:10px 14px;font-weight:600}
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;counter-reset:s}
 @media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
@@ -117,7 +117,7 @@ footer{font-size:14px;color:var(--ink2)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#commands">Skip to commands</a>
 <main id="main" tabindex="-1">
 
 <section class="band">
@@ -129,7 +129,7 @@ footer{font-size:14px;color:var(--ink2)}
       <p class="small muted" style="margin-top:14px">Click any agent in the diagram to see its job.</p>
     </div>
     <div class="hub">
-      <svg id="hub" viewBox="0 0 640 520" role="group" aria-label="Ultron and its 12 agents"></svg>
+      <svg id="hub" viewBox="0 0 640 520" role="radiogroup" aria-label="Ultron's 12 agents. Use arrow keys to pick one."></svg>
       <div class="legend"><span style="--c:var(--eng)">Engineering</span><span style="--c:var(--exe)">Execution</span><span style="--c:var(--gro)">Growth</span><span style="--c:var(--imp)">Improvement</span></div>
       <div class="detail" id="detail" aria-live="polite"></div>
     </div>
@@ -138,8 +138,8 @@ footer{font-size:14px;color:var(--ink2)}
 
 <section class="band slab">
   <div class="in">
-    <h2>Ready, with no runs yet</h2>
-    <p class="muted">Read from this repository on Dec 19, 2026.</p>
+    <h2>Snapshot: ready, with no runs yet</h2>
+    <p class="muted">Read from this repository on Dec 19, 2026. For live numbers, run <code translate="no">/ultron-dashboard</code>.</p>
     <div class="figs">
       <div class="fig"><div class="big or">98/98</div><div>safety and setup checks passing</div></div>
       <div class="fig"><div class="big">60</div><div>Guardian test cases</div></div>
@@ -148,7 +148,6 @@ footer{font-size:14px;color:var(--ink2)}
       <div class="fig"><div class="big">25</div><div>approved actions allowed per day</div></div>
       <div class="fig"><div class="big">4 of 6</div><div>profile sections filled in</div></div>
     </div>
-    <div class="warn">The Guardian hook starts working in your next Claude Code session, once v2 loads from your account. This session still has v1, switched off.</div>
   </div>
 </section>
 
@@ -193,7 +192,7 @@ footer{font-size:14px;color:var(--ink2)}
 
 <section class="band" style="padding-top:0">
   <div class="in">
-    <h2>Commands</h2>
+    <h2 id="commands" tabindex="-1">Commands</h2>
     <div class="scroll" style="margin-top:14px">
       <table class="stack"><thead><tr><th>Command</th><th>What it does</th><th>Copy</th></tr></thead><tbody id="cmds"></tbody></table>
       <p class="sr" id="cpmsg" aria-live="polite"></p>
@@ -241,7 +240,7 @@ const D=[
  ["Research and intel","Researcher, Critic","Questions split into angles, every claim sourced.","research-intel"],
  ["Growth engine","Marketer, Sales","Leads found, scored and drafted; you approve each send.","lead-sprint"]];
 const C=[
- ["/ultron <objective>","Plan, run, review and remember one objective"],
+ ["/ultron <objective>","Plan, run, review and remember one objective. Copy it, then type your objective after it"],
  ["/ultron-brief","Daily brief: yesterday's numbers, pipeline, content, approvals. Safe to schedule"],
  ["/ultron-approve","Go through waiting actions one at a time: approve, edit or reject"],
  ["/ultron-status","Approvals, open items, recent runs, lessons"],
@@ -262,23 +261,28 @@ h+=`<circle cx="${cx}" cy="${cy}" r="86" fill="var(--slab)"/><circle class="puls
 <text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--or)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40">ULTRON</text>
 <text x="${cx}" y="${cy+24}" text-anchor="middle" fill="var(--slabink)" font-family="Barlow,sans-serif" font-weight="600" font-size="15">master orchestrator</text>`;
 h+=pos.map(([x,y],i)=>{const a=A[i];const lx=x<cx-20?"end":x>cx+20?"start":"middle";const dx=lx=="end"?-40:lx=="start"?40:0;const dy=lx=="middle"?(y<cy?-42:52):6;
- return `<g class="node" tabindex="0" role="button" aria-label="${a[0]} ${esc(a[1])}" aria-pressed="false" data-i="${i}">
+ return `<g class="node" tabindex="-1" role="radio" aria-label="${a[0]} ${esc(a[1])}" aria-checked="false" data-i="${i}">
  <circle class="ring" cx="${x}" cy="${y}" r="31" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/>
  <circle cx="${x}" cy="${y}" r="22" fill="${col[a[2]]}"/>
  <text x="${x}" y="${y+7}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="${a[2]=="exe"?"#141210":"var(--bg)"}">${a[0]}</text>
  <text x="${x+dx}" y="${y+dy}" text-anchor="${lx}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">${esc(a[1])}</text></g>`}).join("");
 svg.innerHTML=h;
-const show=i=>{const a=A[i];svg.querySelectorAll(".node").forEach(n=>{const on=+n.dataset.i===i;n.classList.toggle("on",on);n.setAttribute("aria-pressed",on)});
- det.innerHTML=`<span class="num">${a[0]}</span><h2>${esc(a[1])}</h2><p style="grid-column:2;margin:0">${esc(a[3])}</p><div class="meta"><span class="tag">${div[a[2]]}</span><span class="tag">${esc(a[4])}</span><span class="tag">${esc(a[5])}</span></div>`};
-svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(n)show(+n.dataset.i)});
-svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(+n.dataset.i)}});
+const nodes=[...svg.querySelectorAll(".node")],narrow=matchMedia("(max-width:860px)"),still=matchMedia("(prefers-reduced-motion:reduce)");
+const show=(i,user)=>{const a=A[i];nodes.forEach(n=>{const on=+n.dataset.i===i;n.classList.toggle("on",on);n.setAttribute("aria-checked",on);n.tabIndex=on?0:-1});
+ det.innerHTML=`<span class="num">${a[0]}</span><h2>${esc(a[1])}</h2><p style="grid-column:2;margin:0">${esc(a[3])}</p><div class="meta"><span class="tag">${div[a[2]]}</span><span class="tag">${esc(a[4])}</span><span class="tag">${esc(a[5])}</span></div>`;
+ if(user&&narrow.matches){const r=det.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)det.scrollIntoView({block:"nearest",behavior:still.matches?"auto":"smooth"})}};
+svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(n){n.focus({preventScroll:true});show(+n.dataset.i,true)}});
+svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(!n)return;let i=+n.dataset.i;
+ if(e.key=="Enter"||e.key==" "){e.preventDefault();show(i);return}
+ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(e.key=="Home")i=0;else if(e.key=="End")i=11;else if(k)i=(i+k+12)%12;else return;
+ e.preventDefault();nodes[i].focus();show(i)});
 show(11);
 document.getElementById("deps").innerHTML=D.map(d=>`<div class="dep${d[4]?" off":""}"><h3>${esc(d[0])}</h3>${d[4]?'<span class="tag">Off for now</span>':""}<div class="ag">${esc(d[1])}</div><p>${esc(d[2])}</p><code translate="no">workflows/${esc(d[3])}.md</code></div>`).join("");
 const tb=document.getElementById("cmds");
-tb.innerHTML=C.map((c,i)=>{const v=c[0].replace(/ <.*>/,"");return `<tr><td><code translate="no">${esc(c[0])}</code></td><td>${esc(c[1])}</td><td><button type="button" id="cp${i}" data-c="${esc(v)}" aria-label="Copy ${esc(v)}">Copy</button></td></tr>`}).join("");
+tb.innerHTML=C.map((c,i)=>{const v=c[0].replace(/ <.*>/,"");const cv=c[0].includes("<")?v+" ":v;return `<tr><td><code translate="no">${esc(c[0])}</code></td><td>${esc(c[1])}</td><td><button type="button" id="cp${i}" data-c="${esc(cv)}" aria-label="Copy ${esc(v)}">Copy</button></td></tr>`}).join("");
 const msg=document.getElementById("cpmsg"),mac=/Mac|iP/.test(navigator.platform),key=mac?"⌘C":"Ctrl+C";
 tb.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;let ms=1600;
- try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied";msg.textContent=`Copied ${b.dataset.c}`}
+ try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied";msg.textContent=`Copied ${b.dataset.c.trim()}.${b.dataset.c.endsWith(" ")?" Type your objective after it.":""}`}
  catch(_){const r=document.createRange();r.selectNodeContents(b.closest("tr").querySelector("code"));const s=getSelection();s.removeAllRanges();s.addRange(r);
   b.textContent=`Press ${key}`;msg.textContent=`Command selected. Press ${key} to copy it.`;ms=4000}
  clearTimeout(b._t);b._t=setTimeout(()=>b.textContent="Copy",ms)});
