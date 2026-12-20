@@ -52,7 +52,7 @@ button,#hub .node{touch-action:manipulation;-webkit-tap-highlight-color:transpar
 main:focus{outline:none}
 .detail{border-top:2px solid var(--line);margin-top:8px;padding:12px 8px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
 .num{background:var(--or);color:#141210;font-weight:800;border-radius:8px;padding:2px 9px;font-family:"Barlow Condensed",sans-serif;font-size:22px}
-.detail h3{font-size:28px}
+.detail h2{font-size:28px;margin:0}
 .detail .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);border:1.5px solid var(--hair)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600;padding:4px 8px}
@@ -95,7 +95,8 @@ main:focus{outline:none}
 .dep .ag{font-weight:700;color:var(--or2);font-size:14px;margin:2px 0 6px}
 .dep p{font-size:15px}
 .dep code{font-size:13.5px}
-.off{opacity:.62}
+.off{border-style:dashed}
+.off .tag{display:inline-block;margin:2px 0 6px;color:var(--ink2)}
 /* commands */
 table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
@@ -261,18 +262,18 @@ h+=`<circle cx="${cx}" cy="${cy}" r="86" fill="var(--slab)"/><circle class="puls
 <text x="${cx}" y="${cy-4}" text-anchor="middle" fill="var(--or)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40">ULTRON</text>
 <text x="${cx}" y="${cy+24}" text-anchor="middle" fill="var(--slabink)" font-family="Barlow,sans-serif" font-weight="600" font-size="15">master orchestrator</text>`;
 h+=pos.map(([x,y],i)=>{const a=A[i];const lx=x<cx-20?"end":x>cx+20?"start":"middle";const dx=lx=="end"?-40:lx=="start"?40:0;const dy=lx=="middle"?(y<cy?-42:52):6;
- return `<g class="node" tabindex="0" role="button" aria-label="${esc(a[1])}" data-i="${i}">
+ return `<g class="node" tabindex="0" role="button" aria-label="${a[0]} ${esc(a[1])}" aria-pressed="false" data-i="${i}">
  <circle class="ring" cx="${x}" cy="${y}" r="31" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/>
  <circle cx="${x}" cy="${y}" r="22" fill="${col[a[2]]}"/>
  <text x="${x}" y="${y+7}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="${a[2]=="exe"?"#141210":"var(--bg)"}">${a[0]}</text>
  <text x="${x+dx}" y="${y+dy}" text-anchor="${lx}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" fill="var(--ink)">${esc(a[1])}</text></g>`}).join("");
 svg.innerHTML=h;
-const show=i=>{const a=A[i];svg.querySelectorAll(".node").forEach(n=>n.classList.toggle("on",+n.dataset.i===i));
- det.innerHTML=`<span class="num">${a[0]}</span><h3>${esc(a[1])}</h3><p style="grid-column:2;margin:0">${esc(a[3])}</p><div class="meta"><span class="tag">${div[a[2]]}</span><span class="tag">${esc(a[4])}</span><span class="tag">${esc(a[5])}</span></div>`};
+const show=i=>{const a=A[i];svg.querySelectorAll(".node").forEach(n=>{const on=+n.dataset.i===i;n.classList.toggle("on",on);n.setAttribute("aria-pressed",on)});
+ det.innerHTML=`<span class="num">${a[0]}</span><h2>${esc(a[1])}</h2><p style="grid-column:2;margin:0">${esc(a[3])}</p><div class="meta"><span class="tag">${div[a[2]]}</span><span class="tag">${esc(a[4])}</span><span class="tag">${esc(a[5])}</span></div>`};
 svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(n)show(+n.dataset.i)});
 svg.addEventListener("keydown",e=>{const n=e.target.closest(".node");if(n&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(+n.dataset.i)}});
 show(11);
-document.getElementById("deps").innerHTML=D.map(d=>`<div class="dep${d[4]?" off":""}"><h3>${esc(d[0])}</h3><div class="ag">${esc(d[1])}</div><p>${esc(d[2])}${d[4]?" Off for now.":""}</p><code translate="no">workflows/${esc(d[3])}.md</code></div>`).join("");
+document.getElementById("deps").innerHTML=D.map(d=>`<div class="dep${d[4]?" off":""}"><h3>${esc(d[0])}</h3>${d[4]?'<span class="tag">Off for now</span>':""}<div class="ag">${esc(d[1])}</div><p>${esc(d[2])}</p><code translate="no">workflows/${esc(d[3])}.md</code></div>`).join("");
 const tb=document.getElementById("cmds");
 tb.innerHTML=C.map((c,i)=>{const v=c[0].replace(/ <.*>/,"");return `<tr><td><code translate="no">${esc(c[0])}</code></td><td>${esc(c[1])}</td><td><button type="button" id="cp${i}" data-c="${esc(v)}" aria-label="Copy ${esc(v)}">Copy</button></td></tr>`}).join("");
 const msg=document.getElementById("cpmsg"),mac=/Mac|iP/.test(navigator.platform),key=mac?"⌘C":"Ctrl+C";
